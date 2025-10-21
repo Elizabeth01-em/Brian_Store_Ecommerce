@@ -1,0 +1,41 @@
+<!-- store/templates/store/_product_card.html -->
+<div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition duration-500 hover:scale-105 relative">
+    
+    <!-- Sale Badge -->
+    {% if product.discount_price %}
+    <div class="absolute top-0 left-0 bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-br-lg z-10">SALE</div>
+    {% endif %}
+
+    <a href="{% url 'product_detail' product.slug %}">
+        {% if product.image %}
+            <img class="w-full h-56 object-cover" src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+            <!-- Placeholder image -->
+            <div class="w-full h-56 bg-gray-200 flex items-center justify-center">
+                <span class="text-gray-500">No Image</span>
+            </div>
+        {% endif %}
+    </a>
+    <div class="p-4">
+        <h3 class="text-lg font-semibold text-gray-800 mb-2 truncate">
+            <a href="{% url 'product_detail' product.slug %}" class="hover:text-indigo-600">{{ product.name }}</a>
+        </h3>
+        <p class="text-gray-600 text-sm mb-4">{{ product.category.name }}</p>
+        <div class="flex items-center justify-between">
+            <!-- Price Logic -->
+            <div>
+                {% if product.discount_price %}
+                    <span class="text-xl font-bold text-gray-900">${{ product.discount_price }}</span>
+                    <span class="text-sm text-gray-500 line-through ml-2">${{ product.price }}</span>
+                {% else %}
+                    <span class="text-xl font-bold text-gray-900">${{ product.price }}</span>
+                {% endif %}
+            </div>
+            <form action="{% url 'add_to_cart' product.id %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-indigo-700 transition duration-300">Add to Cart</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+{% extends "store/base.html" %}
+
+{% block title %}Search Results for "{{ query }}"{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+        Search Results for "<span class="text-indigo-600">{{ query }}</span>"
+    </h1>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    {% for product in results %}
+        {% include "store/_product_card.html" with product=product %}
+    {% empty %}
+        <div class="col-span-full text-center py-12">
+            <p class="text-xl text-gray-600">No products found matching your search.</p>
+            <a href="{% url 'product_list' %}" class="mt-4 inline-block bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300">
+                Browse All Products
+            </a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

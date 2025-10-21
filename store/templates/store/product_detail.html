@@ -1,0 +1,68 @@
+{% extends "store/base.html" %}
+{% load static %}
+
+{% block title %}{{ product.name }} | Brian Store{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow-xl p-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Product Image -->
+        <div>
+            {% if product.image %}
+                <img class="w-full h-auto rounded-lg" src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <div class="w-full h-80 bg-gray-200 flex items-center justify-center rounded-lg">
+                    <span class="text-gray-500">No Image Available</span>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Product Details -->
+        <div>
+            <h1 class="text-4xl font-extrabold text-gray-900 mb-2">{{ product.name }}</h1>
+            <p class="text-gray-500 mb-4">In <a href="{{ product.category.get_absolute_url }}" class="text-indigo-600 hover:underline">{{ product.category.name }}</a></p>
+            
+            <!-- UPDATE: Price Display Logic -->
+            <div class="mb-6">
+                {% if product.discount_price %}
+                    <span class="text-3xl font-bold text-red-600">${{ product.discount_price }}</span>
+                    <span class="text-xl text-gray-500 line-through ml-3">${{ product.price }}</span>
+                {% else %}
+                    <span class="text-3xl font-bold text-gray-800">${{ product.price }}</span>
+                {% endif %}
+            </div>
+
+            <div class="mb-6">
+                <h2 class="text-lg font-semibold text-gray-800 mb-2">Description</h2>
+                <p class="text-gray-600 leading-relaxed">{{ product.description|linebreaks }}</p>
+            </div>
+
+            <p class="text-sm text-gray-600 mb-6">
+                {% if product.stock > 0 %}
+                    <span class="text-green-600 font-semibold">In Stock ({{ product.stock }} available)</span>
+                {% else %}
+                    <span class="text-red-600 font-semibold">Out of Stock</span>
+                {% endif %}
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4">
+               <form action="{% url 'add_to_cart' product.id %}" method="post" class="w-full">
+                    {% csrf_token %}
+                    <button type="submit" class="w-full bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold text-lg hover:bg-indigo-700 transition duration-300">
+                        Add to Cart
+                    </button>
+               </form>
+                
+                <!-- UPDATE: WhatsApp Group Link -->
+                <a href="https://chat.whatsapp.com/JIZu9xp5tZfKorKg9RlqtW?mode=ac_t" 
+                   target="_blank"
+                   class="w-full flex items-center justify-center gap-2 bg-green-500 text-white px-6 py-3 rounded-lg font-semibold text-lg hover:bg-green-600 transition duration-300">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path clip-rule="evenodd" fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM8.244 8.244a.75.75 0 0 1 1.06 0l1.696 1.696a.75.75 0 0 1 0 1.06l-1.696 1.696a.75.75 0 1 1-1.06-1.06l1.166-1.166-1.166-1.166a.75.75 0 0 1 0-1.06Zm5.25 5.25a.75.75 0 0 0-1.06 0l-1.696-1.696a.75.75 0 0 0 0-1.06l1.696-1.696a.75.75 0 1 0 1.06 1.06L14.03 12l1.464 1.464a.75.75 0 0 0 0 1.06Z"></path></svg>
+                    Join our WhatsApp Group
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

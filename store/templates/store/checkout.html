@@ -1,0 +1,44 @@
+{% extends "store/base.html" %}
+
+{% block title %}Checkout | Brian Store{% endblock %}
+
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <!-- Order Summary -->
+    <div class="bg-gray-50 p-6 rounded-lg order-last md:order-first">
+        <h2 class="text-2xl font-bold mb-4">Order Summary</h2>
+        <ul class="divide-y divide-gray-200">
+            {% for item in cart %}
+            <li class="py-4 flex items-center">
+                <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="h-16 w-16 rounded object-cover">
+                <div class="ml-4 flex-grow">
+                    <h3 class="text-sm font-medium text-gray-900">{{ item.product.name }}</h3>
+                    <p class="text-sm text-gray-500">Qty: {{ item.quantity }}</p>
+                </div>
+                <p class="text-sm font-medium text-gray-900">${{ item.total_price }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+        <div class="mt-6 border-t border-gray-200 pt-4 flex justify-between text-lg font-bold text-gray-900">
+            <span>Total</span>
+            <span>${{ cart.get_total_price }}</span>
+        </div>
+    </div>
+
+    <!-- Checkout Form -->
+    <div class="bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-bold mb-4">Shipping Details</h2>
+        <form action="." method="post">
+            {% csrf_token %}
+            <div class="space-y-4">
+                {{ form.as_p }}
+            </div>
+            <div class="mt-6">
+                <button type="submit" class="w-full bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300">
+                    Place Order
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
