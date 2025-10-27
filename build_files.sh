@@ -1,4 +1,4 @@
-pip3 install -r packages.txt
+pip3 install -r requirements.txt
 python manage.py tailwind install --noinput
 python manage.py tailwind build --noinput
 python manage.py tailwind start --noinput
