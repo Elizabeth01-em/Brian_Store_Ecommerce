@@ -1,14 +1,51 @@
 from django.shortcuts import render,redirect, get_object_or_404
+from django.core.mail import send_mail
+from django.contrib import messages
+from django.conf import settings
 from django.db.models import Q
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 from .models import Product, Category, Order, OrderItem
 from .cart import Cart 
-from .forms import OrderCreateForm
+from .forms import OrderCreateForm,ContactForm
 
 # Create your views here.
 
 def home(request):
+    # --- Contact Form Logic ---
+    if request.method == 'POST' and 'contact_form' in request.POST:
+        contact_form = ContactForm(request.POST)
+        if contact_form.is_valid():
+            name = contact_form.cleaned_data['name']
+            email = contact_form.cleaned_data['email']
+            subject = contact_form.cleaned_data['subject']
+            message = contact_form.cleaned_data['message']
+
+            # Prepare and send the email
+            send_mail(
+                f"Message from {name}: {subject}",
+                message,
+                email, # From email
+                [settings.DEFAULT_FROM_EMAIL], # To email (set in settings)
+            )
+
+            messages.success(request, 'Thank you! Your message has been sent successfully.')
+            return redirect('home') # Redirect to clear the form
+    else:
+        contact_form = ContactForm()
+
+    # --- Product & Category Fetching Logic (remains the same) ---
+    featured_products = Product.objects.filter(is_featured=True)[:8]
+    new_arrivals = Product.objects.order_by('-created_at')[:8]
+    home_categories = Category.objects.all()[:6] 
+
+    context = {
+        'featured_products': featured_products,
+        'new_arrivals': new_arrivals,
+        'home_categories': home_categories,
+        'contact_form': contact_form, # Add form to context
+    }
+    return render(request, 'store/home.html', context)
     featured_products = Product.objects.filter(is_featured=True)[:8]
     new_arrivals = Product.objects.order_by('-created_at')[:8]
     # Fetch categories that you want to display on the homepage, e.g., the first 6

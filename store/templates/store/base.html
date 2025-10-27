@@ -42,6 +42,18 @@
 
     <!-- Main Content -->
     <main class="flex-grow container mx-auto px-6 py-8">
+         {% if messages %}
+        <div class="mb-6">
+            {% for message in messages %}
+                <div class="p-4 rounded-md text-center
+                    {% if message.tags == 'success' %} bg-green-100 text-green-800 {% endif %}
+                    {% if message.tags == 'error' %} bg-red-100 text-red-800 {% endif %}"
+                    role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
         {% block content %}
         <!-- Content from child templates will go here -->
         {% endblock %}
@@ -81,7 +93,7 @@
                     <ul class="space-y-2 text-gray-400">
                         <li>Address: 123 Electronics Ave, Dar es Salaam</li>
                         <li>Phone: +255 712 345 678</li>
-                        <li>Email: info@brianstore.com</li>
+                        <li>Email: info@brianstore.info</li>
                     </ul>
                 </div>
             </div>
