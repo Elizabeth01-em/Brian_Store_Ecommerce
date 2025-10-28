@@ -27,7 +27,7 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-gx$g_*+*0opp-4e6&2y)58(pix
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = [ 'localhost', '*.vercel.app', '.now.sh']
+ALLOWED_HOSTS = [ 'localhost', '*.vercel.app', '.now.sh','brian-store-ecommerce.vercel.app']
 
 
 # Application definition
