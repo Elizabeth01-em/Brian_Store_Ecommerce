@@ -1,6 +1,6 @@
 pip3 install -r requirements.txt
-python manage.py tailwind install 
-python manage.py tailwind build
-python manage.py tailwind start 
-python manage.py collectstatic
-python manage.py migrate
+python3 manage.py tailwind install 
+python3 manage.py tailwind build
+python3 manage.py tailwind start
+python3 manage.py collectstatic
+python3 manage.py migrate
