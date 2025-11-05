@@ -18,6 +18,7 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(os.path.join(BASE_DIR, '.env'))
+CLOUDINARY_URL = os.getenv('CLOUDINARY_URL')
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
@@ -43,6 +44,9 @@ INSTALLED_APPS = [
     'store',
     'theme',
     'tailwind',
+    'cloudinary',
+    'cloudinary_storage',
+
     
     
 ]
@@ -135,6 +139,9 @@ if os.name == 'nt':
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') # For production
+# Cloudinary Media Storage
+DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+
 
 # Media files (User-uploaded content)
 MEDIA_URL = '/media/'
