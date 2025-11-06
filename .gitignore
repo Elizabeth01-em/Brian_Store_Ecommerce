@@ -3,8 +3,7 @@ __pycache__/
 *.pyc
 venv/
 
-# Environment
-.env
+
 
 # IDE
 .idea/
