@@ -26,7 +26,7 @@ CLOUDINARY_URL = os.getenv('CLOUDINARY_URL')
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-gx$g_*+*0opp-4e6&2y)58(pix1_w-li8=(xv-ow)_^04+kg^g')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = ["*"]
 
@@ -46,11 +46,7 @@ INSTALLED_APPS = [
     'tailwind',
     'cloudinary',
     'cloudinary_storage',
-
-    
-    
 ]
-
 
 
 MIDDLEWARE = [
@@ -140,6 +136,7 @@ if os.name == 'nt':
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') # For production
+
 # Cloudinary Media Storage
 DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
 
