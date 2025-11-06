@@ -1,10 +1,5 @@
- 
 
-
-
-
-
-## Brian Store Project overview
+# Brian Store Project overview
 
 Brian Store is a small e-commerce demo built with Django 5.2.7 and Tailwind.
 
@@ -71,8 +66,6 @@ DB_HOST=localhost
 DB_PORT=5432
 ```
 
-
-
 5. Apply migrations and create a superuser:
 
 ```powershell
@@ -95,7 +88,7 @@ This runs the Tailwind watcher for the `theme` app and rebuilds CSS on change. O
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/store/ for the storefront and http://127.0.0.1:8000/admin/ for the admin interface.
+Open <http://127.0.0.1:8000/store/> for the storefront and <http://127.0.0.1:8000/admin/> for the admin interface.
 
 #### Running Django + Tailwind together
 
@@ -104,11 +97,13 @@ You have two common ways to run Django and the Tailwind watcher at the same time
 - Two terminals (recommended):
 
   Terminal A:
+
   ```powershell
   python manage.py tailwind start
   ```
 
   Terminal B:
+
   ```powershell
   python manage.py runserver
   ```
@@ -222,7 +217,7 @@ Prefer keeping the compiled `output.css` for consistent local development and pr
 
 ### Django-Tailwind integration
 
-- This project uses `django-tailwind` (a Django app wrapper for Tailwind) via the `theme` app. The official usage guide is here: https://django-tailwind.readthedocs.io/en/latest/usage.html
+- This project uses `django-tailwind` (a Django app wrapper for Tailwind) via the `theme` app. The official usage guide is here: <https://django-tailwind.readthedocs.io/en/latest/usage.html>
 
 - Development workflow (recommended):
 
@@ -280,9 +275,6 @@ python manage.py collectstatic --noinput
 ```
 
 - User-uploaded files (product/category images) are written to `media/` and served during development when `DEBUG=True` via URL patterns.
-
-
-
 
 ## Deployment notes
 
