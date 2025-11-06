@@ -26,7 +26,7 @@ This repository is intended as a starting point for a small store and can be ada
 - Node.js and npm (for Tailwind build)
 - PostgreSQL (settings expect a PostgreSQL database; you can adapt to SQLite for local testing)
 
-Python dependencies are listed in `requirements.txt`. Frontend build dependencies are in `package.json`.
+Python dependencies are listeed in `requirements.txt`. Frontend build dependencies are in `package.json`.
 
 ## Local development (setup & run)
 
