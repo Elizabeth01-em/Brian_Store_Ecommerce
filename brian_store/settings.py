@@ -159,6 +159,7 @@ CART_SESSION_ID = 'cart'
 JAZZMIN_SETTINGS = {
     # Title on the login screen (19 chars max)
     "site_title": "Brian Store Admin",
+    "site_brand": "Brian Store Admin",
 
     # Title on the brand (19 chars max) and browser tab
     "site_header": "Brian_Store",
