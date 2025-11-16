@@ -8,7 +8,7 @@ from django.urls import reverse
 class Category(models.Model):
     name = models.CharField(max_length=100, unique=True)
     slug = models.SlugField(max_length=120, unique=True, blank=True)
-    image = models.ImageField(upload_to='categories/', blank=True, null=True)
+    image = models.ImageField()
 
     class Meta:
         # This ensures the model is named "Categories" in the admin panel instead of "Categorys"
@@ -32,7 +32,7 @@ class Product(models.Model):
     category = models.ForeignKey(Category, related_name='products', on_delete=models.CASCADE)
     name = models.CharField(max_length=200, db_index=True)
     slug = models.SlugField(max_length=220, unique=True, blank=True)
-    description = models.TextField(blank=True)
+    description = models.TextField(blank=True, null=True)
     
 
     # Use DecimalField for price to avoid floating-point rounding errors
@@ -40,7 +40,7 @@ class Product(models.Model):
     discount_price = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)
     stock = models.PositiveIntegerField(default=0)
     # Pillow is required to use ImageField
-    image = models.ImageField(upload_to='products/%Y/%m/%d/', blank=True, null=True)
+    image = models.ImageField(blank=True, null=True)
     is_featured = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
