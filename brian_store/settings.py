@@ -110,7 +110,7 @@ MEDIA_URL = '/media/'
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Custom Setting
+# Custom Settings
 CART_SESSION_ID = 'cart'
 
 # Jazzmin admin settings
