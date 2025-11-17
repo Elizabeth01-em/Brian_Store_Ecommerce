@@ -110,7 +110,7 @@ MEDIA_URL = '/media/'
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Custom Settings
+# Custom Setting
 CART_SESSION_ID = 'cart'
 
 # Jazzmin admin settings
@@ -118,7 +118,7 @@ JAZZMIN_SETTINGS = {
     "site_title": "Brian Store Admin",
     "site_brand": "Brian Store Admin",
     "site_header": "Brian_Store",
-    
+    "site_logo": "images/logo.png",
     "welcome_sign": "Welcome to the Brian Store Admin Panel",
     "copyright": "Brian Store Ltd",
     "search_model": "store.Product",
