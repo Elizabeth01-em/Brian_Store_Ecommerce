@@ -880,14 +880,14 @@ select {
   margin: 0px;
 }
 
-.mx-4 {
-  margin-left: 1rem;
-  margin-right: 1rem;
-}
-
 .mx-auto {
   margin-left: auto;
   margin-right: auto;
+}
+
+.my-8 {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
 }
 
 .mb-1 {
@@ -1805,10 +1805,6 @@ select {
 @media (min-width: 768px) {
   .md\:order-first {
     order: -9999;
-  }
-
-  .md\:block {
-    display: block;
   }
 
   .md\:w-1\/4 {

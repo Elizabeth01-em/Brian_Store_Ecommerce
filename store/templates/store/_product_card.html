@@ -25,10 +25,10 @@
             <!-- Price Logic -->
             <div>
                 {% if product.discount_price %}
-                    <span class="text-xl font-bold text-gray-900">${{ product.discount_price }}</span>
-                    <span class="text-sm text-gray-500 line-through ml-2">${{ product.price }}</span>
+                    <span class="text-xl font-bold text-gray-900">TSh {{ product.discount_price }}</span>
+                    <span class="text-sm text-gray-500 line-through ml-2">TSh {{ product.price }}</span>
                 {% else %}
-                    <span class="text-xl font-bold text-gray-900">${{ product.price }}</span>
+                    <span class="text-xl font-bold text-gray-900">TSh {{ product.price }}</span>
                 {% endif %}
             </div>
             <form action="{% url 'add_to_cart' product.id %}" method="post">

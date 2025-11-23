@@ -18,16 +18,7 @@
                 <img src="{% static 'images/logo.png' %}" alt="Brian Store Logo" class="h-12 w-auto">
             </a>
 
-            <!-- Search Form -->
-             
-            <div class="flex-grow max-w-md mx-4 hidden md:block">
-                <form action="{% url 'search' %}" method="get" class="relative">
-                    <input type="text" name="q" placeholder="Search for products..." class="w-full py-2 pl-4 pr-10 text-gray-700 bg-gray-100 border border-gray-200 rounded-full focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500">
-                    <button type="submit" class="absolute inset-y-0 right-0 px-4 flex items-center bg-transparent">
-                        <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                    </button>
-                </form>
-            </div>
+           
 
             <!-- Navigation Links -->
             <div class="flex items-center space-x-4">

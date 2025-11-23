@@ -25,10 +25,10 @@
             <!-- UPDATE: Price Display Logic -->
             <div class="mb-6">
                 {% if product.discount_price %}
-                    <span class="text-3xl font-bold text-red-600">${{ product.discount_price }}</span>
-                    <span class="text-xl text-gray-500 line-through ml-3">${{ product.price }}</span>
+                    <span class="text-3xl font-bold text-red-600">TSh {{ product.discount_price }}</span>
+                    <span class="text-xl text-gray-500 line-through ml-3">TSh {{ product.price }}</span>
                 {% else %}
-                    <span class="text-3xl font-bold text-gray-800">${{ product.price }}</span>
+                    <span class="text-3xl font-bold text-gray-800">TSh {{ product.price }}</span>
                 {% endif %}
             </div>
 
