@@ -20,6 +20,7 @@ from django.conf import settings # Import settings
 from django.conf.urls.static import static # Import static
 
 urlpatterns = [
+    path('admin/login/', include('django.contrib.auth.urls')),
     path('admin/', admin.site.urls),
     path('', include('store.urls')),
     path('accounts/', include('django.contrib.auth.urls')),
