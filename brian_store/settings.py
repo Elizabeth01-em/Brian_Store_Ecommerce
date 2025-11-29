@@ -200,4 +200,7 @@ EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = "elizaisrael2003@gmail.com"
 
 # Redirect to admin page after login
+
+# Redirect to login form after logout
 LOGIN_REDIRECT_URL = "/admin/"
+LOGOUT_REDIRECT_URL = "/accounts/login/"
