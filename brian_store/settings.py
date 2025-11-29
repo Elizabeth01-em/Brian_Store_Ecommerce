@@ -198,3 +198,6 @@ JAZZMIN_UI_TWEAKS = {
 # Email (dev only)
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = "elizaisrael2003@gmail.com"
+
+# Redirect to admin page after login
+LOGIN_REDIRECT_URL = "/admin/"
