@@ -1,0 +1,114 @@
+{% extends "store/base.html" %}
+{% block content %}
+<div class="container mx-auto px-6 py-10">
+    <!-- Order Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-2">Order #{{ order.id }}</h1>
+        <p class="text-gray-600">Order Date: <span class="font-semibold">{{ order.created_at|date:"M d, Y H:i" }}</span></p>
+        <div class="flex items-center gap-4 mt-2">
+            <p class="text-gray-600">Payment Status: <span class="font-semibold {% if order.paid %}text-green-600{% else %}text-yellow-600{% endif %}">
+                {% if order.paid %}Paid{% else %}Pending{% endif %}
+            </span></p>
+            <p class="text-gray-600">Order Status: 
+                <span class="font-semibold px-3 py-1 rounded text-white {% if order.status == 'pending' %}bg-yellow-500{% elif order.status == 'approved' %}bg-green-500{% elif order.status == 'shipped' %}bg-blue-500{% elif order.status == 'delivered' %}bg-green-600{% else %}bg-red-500{% endif %}">
+                    {{ order.get_status_display }}
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Order Items -->
+        <div class="md:col-span-2">
+            <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Order Items</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="bg-gray-100 border-b">
+                            <tr>
+                                <th class="text-left py-3 px-4">Product</th>
+                                <th class="text-center py-3 px-4">Quantity</th>
+                                <th class="text-right py-3 px-4">Price</th>
+                                <th class="text-right py-3 px-4">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in order.items.all %}
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="py-3 px-4">{{ item.product.name }}</td>
+                                <td class="text-center py-3 px-4">{{ item.quantity }}</td>
+                                <td class="text-right py-3 px-4">Tsh {{ item.price }}</td>
+                                <td class="text-right py-3 px-4 font-semibold">Tsh {{ item.get_cost }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-6 text-right">
+                    <p class="text-xl font-bold text-gray-800">Total: <span class="text-indigo-600">Tsh {{ order.get_total_cost }}</span></p>
+                </div>
+            </div>
+
+            <!-- Customer Details -->
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Delivery Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-gray-600 text-sm">Full Name</p>
+                        <p class="font-semibold text-gray-800">{{ order.first_name }} {{ order.last_name }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 text-sm">Email</p>
+                        <p class="font-semibold text-gray-800">{{ order.email }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 text-sm">Phone</p>
+                        <p class="font-semibold text-gray-800">{{ order.phone }}</p>
+                    </div>
+                    <div>
+                        <p class="text-gray-600 text-sm">City</p>
+                        <p class="font-semibold text-gray-800">{{ order.city }}</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <p class="text-gray-600 text-sm">Address</p>
+                    <p class="font-semibold text-gray-800">{{ order.address }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Section -->
+        <div>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-xl font-bold text-gray-800 mb-4">Messages</h2>
+                
+                <!-- Messages Display -->
+                <div class="bg-gray-50 rounded-lg p-4 h-96 overflow-y-auto mb-4">
+                    {% if order.messages.all %}
+                        {% for msg in order.messages.all %}
+                        <div class="mb-4 {% if msg.sender_type == 'customer' %}text-right{% else %}text-left{% endif %}">
+                            <div class="inline-block max-w-xs bg-{% if msg.sender_type == 'customer' %}indigo-100{% else %}gray-200{% endif %} rounded-lg px-4 py-2">
+                                <p class="text-xs text-gray-600 mb-1">
+                                    <span class="font-semibold">{% if msg.sender_type == 'admin' %}Admin{% else %}You{% endif %}</span>
+                                    <span class="ml-2">{{ msg.created_at|date:"H:i" }}</span>
+                                </p>
+                                <p class="text-gray-800">{{ msg.message }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-gray-500 text-center text-sm">No messages yet. Send a message to the admin.</p>
+                    {% endif %}
+                </div>
+
+                <!-- Message Form -->
+                <form method="post" class="border-t pt-4">
+                    {% csrf_token %}
+                    <textarea name="message" placeholder="Type your message..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm" rows="3" required></textarea>
+                    <button type="submit" class="w-full mt-3 py-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

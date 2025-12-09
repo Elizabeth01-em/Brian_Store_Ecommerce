@@ -60,12 +60,21 @@ class Product(models.Model):
 
 
 class Order(models.Model):
+    STATUS_CHOICES = [
+        ('pending', 'Pending'),
+        ('approved', 'Approved'),
+        ('shipped', 'Shipped'),
+        ('delivered', 'Delivered'),
+        ('cancelled', 'Cancelled'),
+    ]
+    
     first_name = models.CharField(max_length=50)
     last_name = models.CharField(max_length=50)
     email = models.EmailField()
     phone = models.CharField(max_length=20)
     address = models.CharField(max_length=250)
     city = models.CharField(max_length=100)
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='pending')
     created_at = models.DateTimeField(auto_now_add=True)
     paid = models.BooleanField(default=False) # A simple way to track if the order is paid
 
@@ -93,3 +102,16 @@ class OrderItem(models.Model):
         if self.price and self.quantity:
             return self.price * self.quantity
         return 0
+
+
+class OrderMessage(models.Model):
+    order = models.ForeignKey(Order, related_name='messages', on_delete=models.CASCADE)
+    sender_type = models.CharField(max_length=10, choices=[('customer', 'Customer'), ('admin', 'Admin')])
+    message = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ('created_at',)
+
+    def __str__(self):
+        return f"Message #{self.id}"

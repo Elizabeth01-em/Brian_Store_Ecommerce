@@ -3,15 +3,20 @@
 {% block title %}Thank You! | Brian Store{% endblock %}
 
 {% block content %}
-<div class="text-center bg-white p-12 rounded-lg shadow-lg">
-    <h1 class="text-4xl font-extrabold text-green-600 mb-4">Thank You!</h1>
-    <p class="text-lg text-gray-700">Your order has been successfully placed.</p>
-    <p class="text-gray-600 mt-2">Your order number is: <span class="font-bold text-gray-800">#{{ order.id }}</span></p>
-    <p class="text-gray-600">We will contact you shortly with delivery details.</p>
-    <div class="mt-8">
-        <a href="{% url 'product_list' %}" class="inline-block bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300">
-            Continue Shopping
-        </a>
+<div class="flex items-center justify-center min-h-[70vh]">
+    <div class="text-center bg-white p-12 rounded-lg shadow-lg max-w-md">
+        <h1 class="text-4xl font-extrabold text-green-600 mb-4">Thank You!</h1>
+        <p class="text-lg text-gray-700">Your order has been successfully placed.</p>
+        <p class="text-gray-600 mt-2">Your order number is: <span class="font-bold text-gray-800">#{{ order.id }}</span></p>
+        <p class="text-gray-600">We will contact you shortly with delivery details.</p>
+        <div class="mt-8 space-y-3">
+            <a href="{% url 'order_detail' order.id %}" class="block bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300">
+                View Order Details
+            </a>
+            <a href="{% url 'product_list' %}" class="block bg-gray-300 text-gray-800 px-8 py-3 rounded-lg font-semibold hover:bg-gray-400 transition duration-300">
+                Continue Shopping
+            </a>
+        </div>
     </div>
 </div>
 {% endblock %}

@@ -5,7 +5,7 @@ from django.conf import settings
 from django.db.models import Q
 from django.urls import reverse
 from django.views.decorators.http import require_POST
-from .models import Product, Category, Order, OrderItem
+from .models import Product, Category, Order, OrderItem, OrderMessage
 from .cart import Cart 
 from .forms import OrderCreateForm,ContactForm
 
@@ -174,3 +174,25 @@ def search(request):
         'results': results,
     }
     return render(request, 'store/search_results.html', context)
+
+
+def order_detail(request, order_id):
+    """View for customers to see their order details and messages"""
+    order = get_object_or_404(Order, id=order_id)
+    
+    if request.method == 'POST':
+        message_text = request.POST.get('message')
+        if message_text:
+            OrderMessage.objects.create(
+                order=order,
+                sender_type='customer',
+                message=message_text
+            )
+            messages.success(request, 'Your message has been sent!')
+            return redirect('order_detail', order_id=order.id)
+    
+    context = {
+        'order': order,
+        'order_messages': order.messages.all()
+    }
+    return render(request, 'store/order_detail.html', context)
