@@ -216,8 +216,41 @@ JAZZMIN_UI_TWEAKS = {
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 DEFAULT_FROM_EMAIL = "elizaisrael2003@gmail.com"
 
-# Redirect to admin page after login
-
-# Redirect to login form after logout
+# ========== AUTHENTICATION SETTINGS ==========
+LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "/admin/"
 LOGOUT_REDIRECT_URL = "/accounts/login/"
+
+# ========== SECURITY SETTINGS FOR PRODUCTION ==========
+if not DEBUG:
+    # HTTPS settings
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    
+    # HSTS settings
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
+    
+    # Session and CSRF settings
+    CSRF_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_HTTPONLY = True
+    SESSION_COOKIE_SAMESITE = 'Lax'
+    CSRF_COOKIE_SAMESITE = 'Lax'
+    
+    # Allowed hosts for production
+    ALLOWED_HOSTS = ["https://brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app/", "www.yourdomain.com"]
+else:
+    # Development settings
+    SESSION_COOKIE_SECURE = False
+    CSRF_COOKIE_SECURE = False
+    SESSION_COOKIE_SAMESITE = 'Lax'
+    
+# CSRF trusted origins (important for login in production)
+CSRF_TRUSTED_ORIGINS = []
+if not DEBUG:
+    CSRF_TRUSTED_ORIGINS = [
+        "https://brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app/",
+        "https://www.yourdomain.com",
+    ]
