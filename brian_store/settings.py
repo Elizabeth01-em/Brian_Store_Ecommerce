@@ -89,7 +89,7 @@ DATABASES = {
         "USER": os.getenv("DB_USER"),
         "PASSWORD": os.getenv("DB_PASSWORD"),
         "HOST": os.getenv("DB_HOST"),
-        "PORT": os.getenv("DB_PORT"),
+        "PORT": int(os.getenv("DB_PORT", 5432)),
     }
 }
 
@@ -121,16 +121,8 @@ STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 # ========== STORAGES CONFIGURATION (Django 5.1+) ==========
-# Detect production environment
-IS_PRODUCTION = os.getenv("VERCEL", None) is not None or (not DEBUG and os.getenv("ENVIRONMENT") == "production")
-CLOUDINARY_CONFIGURED = bool(
-    os.getenv("CLOUDINARY_CLOUD_NAME") and 
-    os.getenv("CLOUDINARY_API_KEY") and 
-    os.getenv("CLOUDINARY_API_SECRET")
-)
-
-if IS_PRODUCTION and CLOUDINARY_CONFIGURED:
-    # Production/Vercel: Use Cloudinary (required for read-only filesystem)
+# Use Cloudinary in production, local storage in development
+if os.getenv("CLOUDINARY_CLOUD_NAME") and os.getenv("CLOUDINARY_API_KEY") and os.getenv("CLOUDINARY_API_SECRET"):
     STORAGES = {
         "default": {
             "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
