@@ -249,5 +249,5 @@ CSRF_TRUSTED_ORIGINS = []
 if not DEBUG:
     CSRF_TRUSTED_ORIGINS = [
         "https://brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app",
-        "https://*.vercel.app",
+        "https://brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app:443",
     ]
