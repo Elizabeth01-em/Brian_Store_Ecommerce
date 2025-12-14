@@ -122,8 +122,14 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 # ========== STORAGES CONFIGURATION (Django 5.1+) ==========
 # Use Cloudinary in production, local storage in development
-if not DEBUG and os.getenv("CLOUDINARY_CLOUD_NAME") and os.getenv("CLOUDINARY_API_KEY") and os.getenv("CLOUDINARY_API_SECRET"):
-    # Production: Use Cloudinary
+CLOUDINARY_CONFIGURED = bool(
+    os.getenv("CLOUDINARY_CLOUD_NAME") and 
+    os.getenv("CLOUDINARY_API_KEY") and 
+    os.getenv("CLOUDINARY_API_SECRET")
+)
+
+if not DEBUG and CLOUDINARY_CONFIGURED:
+    # Production: Use Cloudinary (required for Vercel read-only filesystem)
     STORAGES = {
         "default": {
             "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
@@ -132,6 +138,8 @@ if not DEBUG and os.getenv("CLOUDINARY_CLOUD_NAME") and os.getenv("CLOUDINARY_AP
             "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
         },
     }
+    DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
+    MEDIA_URL = f"https://res.cloudinary.com/{os.getenv('CLOUDINARY_CLOUD_NAME')}/image/upload/"
 else:
     # Development: Use local filesystem
     STORAGES = {
@@ -145,12 +153,8 @@ else:
             "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
         },
     }
-
-# Media files (still needed for backwards compatibility)
-if not DEBUG and os.getenv("CLOUDINARY_CLOUD_NAME"):
-    MEDIA_URL = f"https://res.cloudinary.com/{os.getenv('CLOUDINARY_CLOUD_NAME')}/image/upload/"
-else:
     MEDIA_URL = "/media/"
+
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
 # Default primary key field type
