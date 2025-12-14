@@ -14,16 +14,17 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+
 from django.contrib import admin
-from django.urls import path,include
-from django.conf import settings # Import settings
-from django.conf.urls.static import static # Import static
+from django.urls import path, include
+from django.conf import settings  # Import settings
+from django.conf.urls.static import static  # Import static
 
 urlpatterns = [
-    path('admin/login/', include('django.contrib.auth.urls')),
-    path('admin/', admin.site.urls),
-    path('', include('store.urls')),
-    path('accounts/', include('django.contrib.auth.urls')),
+    path("admin/login/", include("django.contrib.auth.urls")),
+    path("admin/", admin.site.urls),
+    path("", include("store.urls")),
+    path("accounts/", include("django.contrib.auth.urls")),
 ]
 
 

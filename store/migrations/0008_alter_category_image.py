@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('store', '0007_order_status'),
+        ("store", "0007_order_status"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='category',
-            name='image',
-            field=models.ImageField(blank=True, null=True, upload_to='categories/'),
+            model_name="category",
+            name="image",
+            field=models.ImageField(blank=True, null=True, upload_to="categories/"),
         ),
     ]
