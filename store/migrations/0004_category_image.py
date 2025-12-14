@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('store', '0003_product_discount_price'),
+        ("store", "0003_product_discount_price"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='category',
-            name='image',
+            model_name="category",
+            name="image",
             field=models.ImageField(blank=True, null=True),
         ),
     ]

@@ -1,7 +1,7 @@
 import os
 import django
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'brian_store.settings')
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "brian_store.settings")
 django.setup()
 
 from django.conf import settings

@@ -4,15 +4,16 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('store', '0002_order_orderitem'),
+        ("store", "0002_order_orderitem"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='product',
-            name='discount_price',
-            field=models.DecimalField(blank=True, decimal_places=2, max_digits=10, null=True),
+            model_name="product",
+            name="discount_price",
+            field=models.DecimalField(
+                blank=True, decimal_places=2, max_digits=10, null=True
+            ),
         ),
     ]
