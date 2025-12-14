@@ -20,7 +20,17 @@ load_dotenv(os.path.join(BASE_DIR, ".env"))
 # Environment variables
 SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-default-key")
 DEBUG = os.getenv("DEBUG", "True") == "True"
-ALLOWED_HOSTS = ["*"]
+
+# Allowed hosts - will be overridden in production settings below
+if DEBUG:
+    ALLOWED_HOSTS = ["*"]
+else:
+    ALLOWED_HOSTS = [
+        "brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app",
+        "*.vercel.app",
+        "localhost",
+        "127.0.0.1",
+    ]
 
 # ========== CLOUDINARY CONFIGURATION ==========
 CLOUDINARY_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME")
@@ -232,12 +242,6 @@ if not DEBUG:
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = "Lax"
     CSRF_COOKIE_SAMESITE = "Lax"
-
-    # Allowed hosts for production
-    ALLOWED_HOSTS = [
-        "brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app",
-        "*.vercel.app",
-    ]
 else:
     # Development settings
     SESSION_COOKIE_SECURE = False
