@@ -35,11 +35,11 @@
         {% for category in home_categories %}
         <a href="{{ category.get_absolute_url }}" class="block group">
             <div class="bg-white rounded-lg shadow-md overflow-hidden transform transition duration-500 hover:scale-105 hover:shadow-xl">
-                {% if category.image %}
+                {% if category.image and category.image.url %}
                     <img src="{{ category.image.url }}" alt="{{ category.name }}" class="w-full h-32 object-cover">
                 {% else %}
-                    <div class="w-full h-32 bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center">
-                        <span class="text-white text-4xl">📦</span>
+                    <div class="w-full h-32 bg-gray-300 flex items-center justify-center">
+                        <span class="text-gray-500 text-sm">No Image</span>
                     </div>
                 {% endif %}
                 <div class="p-4 text-center">

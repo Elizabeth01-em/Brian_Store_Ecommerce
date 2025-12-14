@@ -7,6 +7,7 @@ from .models import Category, Product, Order, OrderItem, OrderMessage
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ['name', 'slug', 'image_tag']
+    fields = ['name', 'slug', 'image']  # Explicitly show these fields in the form
     # This will automatically pre-populate the slug field as you type the name
     prepopulated_fields = {'slug': ('name',)}
 

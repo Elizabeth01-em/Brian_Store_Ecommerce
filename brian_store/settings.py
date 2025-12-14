@@ -122,7 +122,8 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 
 # ========== STORAGES CONFIGURATION (Django 5.1+) ==========
 # Use Cloudinary in production, local storage in development
-if os.getenv("CLOUDINARY_CLOUD_NAME") and os.getenv("CLOUDINARY_API_KEY") and os.getenv("CLOUDINARY_API_SECRET"):
+if not DEBUG and os.getenv("CLOUDINARY_CLOUD_NAME") and os.getenv("CLOUDINARY_API_KEY") and os.getenv("CLOUDINARY_API_SECRET"):
+    # Production: Use Cloudinary
     STORAGES = {
         "default": {
             "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
@@ -132,6 +133,7 @@ if os.getenv("CLOUDINARY_CLOUD_NAME") and os.getenv("CLOUDINARY_API_KEY") and os
         },
     }
 else:
+    # Development: Use local filesystem
     STORAGES = {
         "default": {
             "BACKEND": "django.core.files.storage.FileSystemStorage",
@@ -145,7 +147,7 @@ else:
     }
 
 # Media files (still needed for backwards compatibility)
-if os.getenv("CLOUDINARY_CLOUD_NAME"):
+if not DEBUG and os.getenv("CLOUDINARY_CLOUD_NAME"):
     MEDIA_URL = f"https://res.cloudinary.com/{os.getenv('CLOUDINARY_CLOUD_NAME')}/image/upload/"
 else:
     MEDIA_URL = "/media/"
@@ -240,7 +242,10 @@ if not DEBUG:
     CSRF_COOKIE_SAMESITE = 'Lax'
     
     # Allowed hosts for production
-    ALLOWED_HOSTS = ["https://brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app/", "www.yourdomain.com"]
+    ALLOWED_HOSTS = [
+        "brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app",
+        "*.vercel.app"
+    ]
 else:
     # Development settings
     SESSION_COOKIE_SECURE = False
@@ -251,6 +256,6 @@ else:
 CSRF_TRUSTED_ORIGINS = []
 if not DEBUG:
     CSRF_TRUSTED_ORIGINS = [
-        "https://brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app/",
-        "https://www.yourdomain.com",
+        "https://brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app",
+        "https://*.vercel.app",
     ]
