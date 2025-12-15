@@ -1,0 +1,185 @@
+{% extends "admin/base.html" %}
+
+{% block page_title %}Delete {{ object }}?{% endblock %}
+
+{% block content %}
+<style>
+    .delete-container {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .delete-warning {
+        background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+        color: white;
+        padding: 30px;
+        border-radius: 8px;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+    }
+    
+    .delete-warning h2 {
+        font-size: 24px;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .delete-warning p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    
+    .delete-info {
+        background: #f8f9fa;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 25px;
+        margin-bottom: 30px;
+    }
+    
+    .delete-info h3 {
+        color: #333;
+        font-size: 16px;
+        margin-top: 0;
+        margin-bottom: 15px;
+    }
+    
+    .delete-info .field {
+        margin-bottom: 12px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .delete-info .field:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+    
+    .delete-info label {
+        color: #999;
+        font-size: 12px;
+        font-weight: 500;
+        display: block;
+        margin-bottom: 5px;
+    }
+    
+    .delete-info .value {
+        color: #333;
+        font-weight: 500;
+    }
+    
+    .delete-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+    }
+    
+    .button {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        flex: 1;
+        text-align: center;
+        display: inline-block;
+    }
+    
+    .button-danger {
+        background: #f44336;
+        color: white;
+        box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+    }
+    
+    .button-danger:hover {
+        background: #d32f2f;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+    }
+    
+    .button-cancel {
+        background: #f0f0f0;
+        color: #333;
+        border: 2px solid #e0e0e0;
+    }
+    
+    .button-cancel:hover {
+        background: #e8e8e8;
+    }
+    
+    .related-objects {
+        background: #fff3cd;
+        border: 2px solid #ffc107;
+        color: #856404;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 25px;
+    }
+    
+    .related-objects h4 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+    
+    .related-objects ul {
+        margin: 0;
+        padding-left: 20px;
+    }
+    
+    .related-objects li {
+        margin-bottom: 5px;
+        font-size: 14px;
+    }
+</style>
+
+<div class="delete-container">
+    <div class="delete-warning">
+        <h2>⚠️ Delete Confirmation</h2>
+        <p>Are you sure you want to permanently delete this item?</p>
+    </div>
+    
+    <div class="delete-info">
+        <h3>Item Details</h3>
+        <div class="field">
+            <label>Type</label>
+            <div class="value">{{ opts.verbose_name }}</div>
+        </div>
+        <div class="field">
+            <label>Object</label>
+            <div class="value">{{ object }}</div>
+        </div>
+    </div>
+    
+    {% if related_objects %}
+        <div class="related-objects">
+            <h4>⚠️ Related Items Will Also Be Deleted:</h4>
+            <ul>
+                {% for related in related_objects %}
+                    <li>{{ related }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+    
+    <form method="post">
+        {% csrf_token %}
+        <div class="delete-actions">
+            <button type="submit" class="button button-danger">
+                🗑️ Yes, Delete Permanently
+            </button>
+            <a href="{{ back_url }}" class="button button-cancel">
+                ← Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,245 @@
+{% extends "admin/base.html" %}
+
+{% block page_title %}{{ opts.verbose_name_plural|capfirst }}{% endblock %}
+
+{% block content %}
+<style>
+    .change-list {
+        background: white;
+    }
+    
+    .list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .add-button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .add-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .search-box {
+        display: flex;
+        gap: 10px;
+        flex: 1;
+        max-width: 400px;
+    }
+    
+    .search-box input {
+        flex: 1;
+        padding: 10px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: border-color 0.3s ease;
+    }
+    
+    .search-box input:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .table-wrapper {
+        overflow-x: auto;
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+    }
+    
+    thead {
+        background: #f8f9fa;
+        border-bottom: 2px solid #e0e0e0;
+    }
+    
+    th {
+        padding: 15px;
+        text-align: left;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    td {
+        padding: 15px;
+        border-bottom: 1px solid #e8e8e8;
+    }
+    
+    tbody tr {
+        transition: background-color 0.2s ease;
+    }
+    
+    tbody tr:hover {
+        background-color: #f8f9ff;
+    }
+    
+    .actions {
+        display: flex;
+        gap: 8px;
+    }
+    
+    .action-link {
+        padding: 6px 12px;
+        background: #667eea;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 12px;
+        transition: all 0.2s ease;
+    }
+    
+    .action-link:hover {
+        background: #764ba2;
+    }
+    
+    .delete-link {
+        background: #f44336;
+    }
+    
+    .delete-link:hover {
+        background: #d32f2f;
+    }
+    
+    .pagination {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 25px;
+        padding-top: 25px;
+        border-top: 1px solid #e0e0e0;
+    }
+    
+    .pagination a,
+    .pagination span {
+        padding: 8px 12px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        text-decoration: none;
+        color: #667eea;
+        transition: all 0.2s ease;
+    }
+    
+    .pagination a:hover {
+        background: #667eea;
+        color: white;
+    }
+    
+    .pagination .current {
+        background: #667eea;
+        color: white;
+        border-color: #667eea;
+    }
+    
+    .filters {
+        margin-bottom: 25px;
+    }
+    
+    .filter-group {
+        margin-bottom: 15px;
+    }
+    
+    .filter-group h3 {
+        font-size: 14px;
+        color: #333;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+    
+    .filter-group a {
+        display: block;
+        padding: 8px 10px;
+        color: #667eea;
+        text-decoration: none;
+        font-size: 13px;
+        border-radius: 4px;
+        transition: all 0.2s ease;
+    }
+    
+    .filter-group a:hover {
+        background: #f0f0f0;
+    }
+</style>
+
+<div class="list-header">
+    <h2>{{ opts.verbose_name_plural|capfirst }}</h2>
+    <div class="search-box">
+        {% if search_form %}
+            {{ search_form }}
+        {% endif %}
+    </div>
+</div>
+
+<div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                {% for field_name, field_label in column_headers %}
+                    <th>{{ field_label }}</th>
+                {% endfor %}
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in result_list %}
+                <tr>
+                    {% for field_name in display_fields %}
+                        <td>
+                            {% if field_name == 'pk' %}
+                                <a href="{{ item.get_admin_url }}">{{ item.pk }}</a>
+                            {% else %}
+                                {{ item|getattr:field_name }}
+                            {% endif %}
+                        </td>
+                    {% endfor %}
+                    <td class="actions">
+                        <a href="{{ item.get_admin_url }}" class="action-link">Edit</a>
+                        <a href="{{ item.get_delete_url }}" class="action-link delete-link">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if paginator.num_pages > 1 %}
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?p=1">« First</a>
+            <a href="?p={{ page_obj.previous_page_number }}">‹ Previous</a>
+        {% endif %}
+        
+        {% for num in paginator.page_range %}
+            {% if num == page_obj.number %}
+                <span class="current">{{ num }}</span>
+            {% else %}
+                <a href="?p={{ num }}">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+        
+        {% if page_obj.has_next %}
+            <a href="?p={{ page_obj.next_page_number }}">Next ›</a>
+            <a href="?p={{ paginator.num_pages }}">Last »</a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

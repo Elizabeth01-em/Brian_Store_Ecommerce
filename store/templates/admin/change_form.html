@@ -1,0 +1,228 @@
+{% extends "admin/base.html" %}
+
+{% block page_title %}{% if add %}Add{% else %}Change{% endif %} {{ opts.verbose_name }}{% endblock %}
+
+{% block content %}
+<style>
+    .form-container {
+        max-width: 900px;
+    }
+    
+    .form-header {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #e0e0e0;
+    }
+    
+    .form-header h2 {
+        font-size: 24px;
+        color: #333;
+        margin-bottom: 10px;
+    }
+    
+    .fieldset {
+        background: #f8f9fa;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 25px;
+        margin-bottom: 25px;
+    }
+    
+    .fieldset legend {
+        background: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: 600;
+        color: #333;
+        font-size: 16px;
+        margin-left: -25px;
+        margin-bottom: 20px;
+    }
+    
+    .form-row {
+        margin-bottom: 20px;
+    }
+    
+    .form-row label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 500;
+        font-size: 14px;
+    }
+    
+    .form-row input[type="text"],
+    .form-row input[type="email"],
+    .form-row input[type="number"],
+    .form-row input[type="date"],
+    .form-row textarea,
+    .form-row select {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: all 0.3s ease;
+    }
+    
+    .form-row input:focus,
+    .form-row textarea:focus,
+    .form-row select:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .form-row textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+    
+    .help-text {
+        font-size: 12px;
+        color: #999;
+        margin-top: 5px;
+    }
+    
+    .errorlist {
+        background: #fadbd8;
+        border: 1px solid #f5b7b1;
+        color: #c0392b;
+        padding: 15px;
+        border-radius: 6px;
+        margin-bottom: 20px;
+        list-style: none;
+    }
+    
+    .errorlist li {
+        margin-bottom: 5px;
+    }
+    
+    .form-actions {
+        display: flex;
+        gap: 15px;
+        margin-top: 35px;
+        padding-top: 25px;
+        border-top: 2px solid #e0e0e0;
+    }
+    
+    .button {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.3s ease;
+    }
+    
+    .button-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .button-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .button-secondary {
+        background: #f0f0f0;
+        color: #333;
+        border: 2px solid #e0e0e0;
+    }
+    
+    .button-secondary:hover {
+        background: #e8e8e8;
+    }
+    
+    .button-delete {
+        background: #f44336;
+        color: white;
+        margin-left: auto;
+    }
+    
+    .button-delete:hover {
+        background: #d32f2f;
+    }
+    
+    .required-label::after {
+        content: " *";
+        color: #f44336;
+        font-weight: bold;
+    }
+    
+    .form-row-inline {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    .form-row-inline .form-row {
+        margin-bottom: 0;
+    }
+</style>
+
+<div class="form-container">
+    <div class="form-header">
+        <h2>{% if add %}Add New{% else %}Edit{% endif %} {{ opts.verbose_name }}</h2>
+    </div>
+    
+    {% if errors %}
+        <div class="errorlist">
+            {% for field, error in errors.items %}
+                <li>{{ field }}: {{ error }}</li>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        {% if form_errors %}
+            {{ form_errors }}
+        {% endif %}
+        
+        <div class="fieldset">
+            <legend>{{ opts.verbose_name }} Details</legend>
+            
+            {% for field in form %}
+                {% if field.is_hidden %}
+                    {{ field }}
+                {% else %}
+                    <div class="form-row">
+                        <label for="{{ field.id_for_label }}" {% if field.field.required %}class="required-label"{% endif %}>
+                            {{ field.label }}
+                        </label>
+                        {{ field }}
+                        {% if field.help_text %}
+                            <p class="help-text">{{ field.help_text|safe }}</p>
+                        {% endif %}
+                        {% if field.errors %}
+                            <div class="errorlist">
+                                {% for error in field.errors %}
+                                    <li>{{ error }}</li>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="button button-primary">
+                {% if add %}➕ Add {{ opts.verbose_name }}{% else %}💾 Save Changes{% endif %}
+            </button>
+            <a href="{{ back_url }}" class="button button-secondary">← Back</a>
+            {% if not add %}
+                <button type="submit" name="delete" class="button button-delete" onclick="return confirm('Are you sure?')">
+                    🗑️ Delete
+                </button>
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}
