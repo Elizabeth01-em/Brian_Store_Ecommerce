@@ -15,37 +15,11 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
-from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings  # Import settings
 from django.conf.urls.static import static  # Import static
-from django.views.generic import RedirectView  # For redirecting admin login
-from django.contrib.auth.decorators import login_required  # For protecting admin
-
-
-# Custom Admin Site with Login Protection
-class SecureAdminSite(admin.AdminSite):
-    """Admin site that requires login"""
-    site_header = "Brian Store Administration"
-    site_title = "Admin"
-    index_title = "Dashboard"
-
-    def has_permission(self, request):
-        """Require user to be authenticated and staff"""
-        return request.user.is_active and request.user.is_staff
-
-
-# Create custom admin site
-secure_admin_site = SecureAdminSite(name='secure_admin')
-
-# Copy all registered models to new admin site
-for model, admin_class in admin.site._registry.items():
-    secure_admin_site.register(model, type(admin_class))
 
 urlpatterns = [
-    # Redirect /admin/login/ to /accounts/login/
-    path("admin/login/", RedirectView.as_view(url="/accounts/login/", permanent=True)),
-    path("admin/", secure_admin_site.urls),
     path("", include("store.urls")),
     path("accounts/", include("django.contrib.auth.urls")),
 ]
