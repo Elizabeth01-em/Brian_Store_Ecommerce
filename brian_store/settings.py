@@ -1,6 +1,7 @@
 """Django settings for brian_store project.
 
 Fixed Cloudinary configuration for Django 5.2.7
+Last updated: Dec 16, 2025
 """
 
 import os
