@@ -47,7 +47,6 @@ cloudinary.config(
 
 # Application definition
 INSTALLED_APPS = [
-    "jazzmin",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -59,6 +58,7 @@ INSTALLED_APPS = [
     "tailwind",
     "cloudinary",
     "cloudinary_storage",
+    "jazzmin",
 ]
 
 MIDDLEWARE = [
