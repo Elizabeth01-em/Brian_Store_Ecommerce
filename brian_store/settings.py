@@ -217,13 +217,14 @@ if DEBUG and not USE_SMTP_IN_DEV:
 else:
     # SMTP backend (for production or when SMTP credentials are set in .env)
     EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend")
-    EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com")
-    EMAIL_PORT = int(os.getenv("EMAIL_PORT", 587))
-    EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "True") == "True"
+    EMAIL_HOST = os.getenv("EMAIL_HOST", "mail.spacemail.com")
+    EMAIL_PORT = int(os.getenv("EMAIL_PORT", 465))
+    EMAIL_USE_SSL = os.getenv("EMAIL_USE_SSL", "False") == "True"
+    EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "False") == "True"
     EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
     EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
 
-DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "elizaisrael2003@gmail.com")
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "info@brianstore.info")
 
 # ========== AUTHENTICATION SETTINGS ==========
 LOGIN_URL = "login"  # Points to /accounts/login/
