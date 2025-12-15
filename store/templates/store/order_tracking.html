@@ -1,0 +1,193 @@
+{% extends "store/base.html" %}
+
+{% block title %}Track Your Order | Brian Store{% endblock %}
+
+{% block content %}
+<div class="min-h-[70vh] py-12 px-4">
+    <div class="max-w-2xl mx-auto">
+        <!-- Header -->
+        <div class="mb-8">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">🔍 Track Your Order</h1>
+            <p class="text-gray-600">Enter your Order ID and email address to track your delivery</p>
+        </div>
+
+        <!-- Tracking Form -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <form method="post" class="space-y-6">
+                {% csrf_token %}
+                
+                <div>
+                    <label for="order_id" class="block text-sm font-semibold text-gray-700 mb-2">Order ID</label>
+                    <input 
+                        type="text" 
+                        name="order_id" 
+                        id="order_id" 
+                        placeholder="e.g., #12345"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                        required
+                    >
+                    <p class="text-sm text-gray-500 mt-1">You can find this in your order confirmation email</p>
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                    <input 
+                        type="email" 
+                        name="email" 
+                        id="email" 
+                        placeholder="your@email.com"
+                        class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-600"
+                        required
+                    >
+                    <p class="text-sm text-gray-500 mt-1">The email used during checkout</p>
+                </div>
+
+                <button type="submit" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition duration-300">
+                    🔍 Track Order
+                </button>
+            </form>
+        </div>
+
+        <!-- Error Message -->
+        {% if error_message %}
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-8">
+            <p class="text-red-800 font-semibold">❌ {{ error_message }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Order Details (if found) -->
+        {% if order %}
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <!-- Order Header -->
+            <div class="mb-6 pb-6 border-b">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div>
+                        <h2 class="text-3xl font-bold text-indigo-600 mb-2">Order #{{ order.id }}</h2>
+                        <p class="text-gray-600">{{ order.created_at|date:"F j, Y" }}</p>
+                    </div>
+                    <span class="px-4 py-2 rounded-full font-semibold text-white
+                        {% if order.status == 'pending' %}bg-yellow-500{% endif %}
+                        {% if order.status == 'processing' %}bg-blue-500{% endif %}
+                        {% if order.status == 'shipped' %}bg-purple-500{% endif %}
+                        {% if order.status == 'delivered' %}bg-green-500{% endif %}
+                        {% if order.status == 'cancelled' %}bg-red-500{% endif %}
+                    ">
+                        {{ order.get_status_display|default:"Processing" }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Status Timeline -->
+            <div class="mb-8">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Delivery Timeline</h3>
+                <div class="space-y-4">
+                    <!-- Timeline Item: Ordered -->
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-4 h-4 bg-green-500 rounded-full"></div>
+                            <div class="w-1 h-12 bg-gray-300"></div>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Order Placed</p>
+                            <p class="text-sm text-gray-600">{{ order.created_at|date:"M d, Y \a\t g:i A" }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item: Processing -->
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-4 h-4 {% if order.status != 'pending' %}bg-green-500{% else %}bg-gray-300{% endif %} rounded-full"></div>
+                            <div class="w-1 h-12 bg-gray-300"></div>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Processing</p>
+                            <p class="text-sm text-gray-600">We're preparing your order</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item: Shipped -->
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-4 h-4 {% if order.status in 'shipped,delivered' %}bg-green-500{% else %}bg-gray-300{% endif %} rounded-full"></div>
+                            <div class="w-1 h-12 bg-gray-300"></div>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Shipped</p>
+                            <p class="text-sm text-gray-600">Your order is on its way</p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item: Delivered -->
+                    <div class="flex gap-4">
+                        <div class="flex flex-col items-center">
+                            <div class="w-4 h-4 {% if order.status == 'delivered' %}bg-green-500{% else %}bg-gray-300{% endif %} rounded-full"></div>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-gray-800">Delivered</p>
+                            <p class="text-sm text-gray-600">Order delivered to your address</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="mb-8 pb-8 border-t">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">Order Summary</h3>
+                <div class="space-y-3">
+                    {% for item in order.items.all %}
+                    <div class="flex justify-between items-center py-2 border-b">
+                        <div>
+                            <p class="font-semibold text-gray-800">{{ item.product.name }}</p>
+                            <p class="text-sm text-gray-600">Quantity: {{ item.quantity }} × ${{ item.price }}</p>
+                        </div>
+                        <p class="font-semibold text-gray-800">${{ item.get_cost }}</p>
+                    </div>
+                    {% endfor %}
+                    <div class="flex justify-between items-center pt-4 text-lg font-bold">
+                        <p>Total:</p>
+                        <p class="text-indigo-600">${{ order.get_total_cost }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Details -->
+            <div class="mb-8 pb-8 border-t">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">📦 Delivery Address</h3>
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <p class="font-semibold text-gray-800">{{ order.first_name }} {{ order.last_name }}</p>
+                    <p class="text-gray-700">{{ order.address }}</p>
+                    <p class="text-gray-700">{{ order.city }}</p>
+                    <p class="text-gray-700 mt-2">📞 {{ order.phone }}</p>
+                    <p class="text-gray-700">📧 {{ order.email }}</p>
+                </div>
+            </div>
+
+            <!-- Contact Section -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                <h3 class="font-bold text-blue-900 mb-2">Need Help?</h3>
+                <p class="text-blue-800 text-sm mb-3">Have questions about your order? We're here to help!</p>
+                <a href="{% url 'order_detail' order.id %}" class="text-indigo-600 hover:text-indigo-700 font-semibold">
+                    💬 Message us about this order →
+                </a>
+            </div>
+        </div>
+        {% elif not error_message %}
+        <!-- Empty State -->
+        <div class="bg-white rounded-lg shadow-lg p-12 text-center">
+            <p class="text-6xl mb-4">🔍</p>
+            <p class="text-xl text-gray-600">Enter your Order ID and email to track</p>
+        </div>
+        {% endif %}
+
+        <!-- Help Section -->
+        <div class="mt-8 bg-gradient-to-r from-indigo-50 to-purple-50 rounded-lg p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-3">📚 How to track your order</h3>
+            <ul class="space-y-2 text-gray-700">
+                <li>✓ Find your Order ID in your confirmation email</li>
+                <li>✓ Use the email address you provided during checkout</li>
+                <li>✓ Your order status will update as it progresses</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -207,3 +207,45 @@ def order_detail(request, order_id):
         "order_messages": order.messages.all(),
     }
     return render(request, "store/order_detail.html", context)
+
+
+def my_orders(request):
+    """View for customers to see all their orders (by email)"""
+    orders = []
+    email_query = request.GET.get("email", "")
+    
+    if email_query:
+        orders = Order.objects.filter(email=email_query).order_by("-created_at")
+        if not orders:
+            messages.warning(request, "No orders found for this email address.")
+    
+    context = {
+        "orders": orders,
+        "email_query": email_query,
+    }
+    return render(request, "store/my_orders.html", context)
+
+
+def order_tracking(request):
+    """Public page to track orders by ID and email"""
+    order = None
+    error_message = None
+    
+    if request.method == "POST":
+        order_id = request.POST.get("order_id")
+        email = request.POST.get("email")
+        
+        if order_id and email:
+            try:
+                order = Order.objects.get(id=order_id, email=email)
+            except Order.DoesNotExist:
+                error_message = "Order not found. Please check your Order ID and email address."
+        else:
+            error_message = "Please provide both Order ID and email address."
+    
+    context = {
+        "order": order,
+        "error_message": error_message,
+    }
+    return render(request, "store/order_tracking.html", context)
+

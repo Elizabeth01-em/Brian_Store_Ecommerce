@@ -3,19 +3,126 @@
 {% block title %}Thank You! | Brian Store{% endblock %}
 
 {% block content %}
-<div class="flex items-center justify-center min-h-[70vh]">
-    <div class="text-center bg-white p-12 rounded-lg shadow-lg max-w-md">
-        <h1 class="text-4xl font-extrabold text-green-600 mb-4">Thank You!</h1>
-        <p class="text-lg text-gray-700">Your order has been successfully placed.</p>
-        <p class="text-gray-600 mt-2">Your order number is: <span class="font-bold text-gray-800">#{{ order.id }}</span></p>
-        <p class="text-gray-600">We will contact you shortly with delivery details.</p>
-        <div class="mt-8 space-y-3">
-            <a href="{% url 'order_detail' order.id %}" class="block bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition duration-300">
-                View Order Details
-            </a>
-            <a href="{% url 'product_list' %}" class="block bg-gray-300 text-gray-800 px-8 py-3 rounded-lg font-semibold hover:bg-gray-400 transition duration-300">
-                Continue Shopping
-            </a>
+<div class="min-h-[80vh] flex items-center justify-center py-12 px-4">
+    <div class="w-full max-w-2xl">
+        <!-- Success Card -->
+        <div class="bg-white rounded-lg shadow-2xl p-8 mb-8">
+            <!-- Success Icon -->
+            <div class="text-center mb-6">
+                <div class="inline-block w-20 h-20 bg-gradient-to-r from-green-400 to-green-600 rounded-full flex items-center justify-center mb-4">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                </div>
+                <h1 class="text-4xl font-bold text-green-600 mb-2">Order Confirmed!</h1>
+                <p class="text-xl text-gray-700">Thank you for your purchase</p>
+            </div>
+
+            <!-- Order Number & Summary -->
+            <div class="bg-gradient-to-r from-green-50 to-emerald-50 p-6 rounded-lg mb-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm text-gray-600 font-semibold">ORDER NUMBER</p>
+                        <p class="text-3xl font-bold text-green-600">#{{ order.id }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600 font-semibold">ORDER DATE</p>
+                        <p class="text-xl font-semibold text-gray-800">{{ order.created_at|date:"M d, Y" }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600 font-semibold">TOTAL AMOUNT</p>
+                        <p class="text-2xl font-bold text-gray-900">${{ order.get_total_cost }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600 font-semibold">STATUS</p>
+                        <span class="inline-block px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full font-semibold text-sm">
+                            {{ order.get_status_display|default:"Processing" }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Details -->
+            <div class="border-t pt-6 mb-6">
+                <h2 class="text-lg font-bold text-gray-800 mb-4">Delivery Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <p class="text-sm text-gray-600 font-semibold">NAME</p>
+                        <p class="text-gray-800">{{ order.first_name }} {{ order.last_name }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600 font-semibold">EMAIL</p>
+                        <p class="text-gray-800">{{ order.email }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600 font-semibold">PHONE</p>
+                        <p class="text-gray-800">{{ order.phone }}</p>
+                    </div>
+                    <div>
+                        <p class="text-sm text-gray-600 font-semibold">DELIVERY LOCATION</p>
+                        <p class="text-gray-800">{{ order.city }}</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <p class="text-sm text-gray-600 font-semibold">ADDRESS</p>
+                        <p class="text-gray-800">{{ order.address }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Items Summary -->
+            <div class="border-t pt-6 mb-6">
+                <h2 class="text-lg font-bold text-gray-800 mb-4">Order Items ({{ order.items.count }})</h2>
+                <div class="space-y-3">
+                    {% for item in order.items.all %}
+                    <div class="flex justify-between items-center py-2 border-b">
+                        <div>
+                            <p class="font-semibold text-gray-800">{{ item.product.name }}</p>
+                            <p class="text-sm text-gray-600">Qty: {{ item.quantity }}</p>
+                        </div>
+                        <p class="font-semibold text-gray-800">${{ item.get_cost }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Info Box -->
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                <p class="text-sm text-blue-900">
+                    <strong>📧 Confirmation Email:</strong> A detailed order confirmation has been sent to <strong>{{ order.email }}</strong>
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col gap-3">
+                <a href="{% url 'order_detail' order.id %}" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-indigo-700 hover:to-purple-700 transition duration-300 text-center">
+                    📋 View Full Order Details
+                </a>
+                <a href="{% url 'order_tracking' %}" class="w-full bg-gray-200 text-gray-800 px-6 py-3 rounded-lg font-semibold hover:bg-gray-300 transition duration-300 text-center">
+                    🔍 Track Your Order
+                </a>
+                <a href="{% url 'product_list' %}" class="w-full bg-gray-100 text-gray-800 px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition duration-300 text-center">
+                    🛍️ Continue Shopping
+                </a>
+            </div>
+        </div>
+
+        <!-- Additional Info -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-white p-6 rounded-lg shadow text-center">
+                <p class="text-4xl mb-2">⏱️</p>
+                <p class="font-semibold text-gray-800">Quick Delivery</p>
+                <p class="text-sm text-gray-600">We'll ship your order ASAP</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow text-center">
+                <p class="text-4xl mb-2">📞</p>
+                <p class="font-semibold text-gray-800">24/7 Support</p>
+                <p class="text-sm text-gray-600">Chat with us anytime</p>
+            </div>
+            <div class="bg-white p-6 rounded-lg shadow text-center">
+                <p class="text-4xl mb-2">🔒</p>
+                <p class="font-semibold text-gray-800">Secure</p>
+                <p class="text-sm text-gray-600">Your data is protected</p>
+            </div>
         </div>
     </div>
 </div>
