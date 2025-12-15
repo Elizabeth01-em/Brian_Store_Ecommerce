@@ -19,7 +19,7 @@ load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 # Environment variables
 SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-default-key")
-DEBUG = os.getenv("DEBUG", "True") == "True"
+DEBUG = os.getenv("DEBUG", "True").lower() == "true"
 
 # Allowed hosts - will be overridden in production settings below
 if DEBUG:
@@ -27,6 +27,7 @@ if DEBUG:
 else:
     ALLOWED_HOSTS = [
         "brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app",
+        "brian-store-ecommerce.vercel.app",
         "*.vercel.app",
         "localhost",
         "127.0.0.1",
@@ -206,11 +207,14 @@ JAZZMIN_UI_TWEAKS = {
 }
 
 # ========== EMAIL CONFIGURATION ==========
-if DEBUG:
-    # Development: Console backend (emails print to console)
+# Check if SMTP credentials are provided (allows using SMTP even in DEBUG mode)
+USE_SMTP_IN_DEV = os.getenv("EMAIL_HOST_USER") and os.getenv("EMAIL_HOST_PASSWORD")
+
+if DEBUG and not USE_SMTP_IN_DEV:
+    # Development: Console backend (emails print to console) if no SMTP credentials
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 else:
-    # Production: SMTP backend
+    # SMTP backend (for production or when SMTP credentials are set in .env)
     EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.smtp.EmailBackend")
     EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com")
     EMAIL_PORT = int(os.getenv("EMAIL_PORT", 587))
@@ -254,4 +258,7 @@ if not DEBUG:
     CSRF_TRUSTED_ORIGINS = [
         "https://brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app",
         "https://brian-store-ecommerce-1yxxjhcz9-elizabeths-projects-602af2c0.vercel.app:443",
+        "https://brian-store-ecommerce.vercel.app",
+        "https://brian-store-ecommerce.vercel.app:443",
+        "https://*.vercel.app",
     ]
