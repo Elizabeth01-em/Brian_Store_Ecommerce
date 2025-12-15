@@ -19,9 +19,11 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings  # Import settings
 from django.conf.urls.static import static  # Import static
+from django.views.generic import RedirectView  # For redirecting admin login
 
 urlpatterns = [
-    path("admin/login/", include("django.contrib.auth.urls")),
+    # Redirect /admin/login/ to /accounts/login/
+    path("admin/login/", RedirectView.as_view(url="/accounts/login/", permanent=True)),
     path("admin/", admin.site.urls),
     path("", include("store.urls")),
     path("accounts/", include("django.contrib.auth.urls")),

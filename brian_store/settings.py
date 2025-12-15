@@ -225,9 +225,11 @@ else:
 DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "elizaisrael2003@gmail.com")
 
 # ========== AUTHENTICATION SETTINGS ==========
-LOGIN_URL = "login"
-LOGIN_REDIRECT_URL = "/admin/"
-LOGOUT_REDIRECT_URL = "/accounts/login/"
+LOGIN_URL = "login"  # Points to /accounts/login/
+LOGIN_REDIRECT_URL = "/admin/"  # Redirect after successful login
+LOGOUT_REDIRECT_URL = "/accounts/login/"  # Redirect after logout
+# Admin login uses the same login page
+ADMIN_URL = "admin:login"
 
 # ========== SECURITY SETTINGS FOR PRODUCTION ==========
 if not DEBUG:
