@@ -58,7 +58,6 @@ INSTALLED_APPS = [
     "tailwind",
     "cloudinary",
     "cloudinary_storage",
-    "jazzmin",
 ]
 
 MIDDLEWARE = [
