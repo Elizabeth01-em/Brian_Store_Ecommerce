@@ -208,6 +208,7 @@ JAZZMIN_UI_TWEAKS = {
 
 # ========== EMAIL CONFIGURATION ==========
 # Check if SMTP credentials are provided (allows using SMTP even in DEBUG mode)
+# Email backend will be automatically selected based on environment
 USE_SMTP_IN_DEV = os.getenv("EMAIL_HOST_USER") and os.getenv("EMAIL_HOST_PASSWORD")
 
 if DEBUG and not USE_SMTP_IN_DEV:
